@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Protagonistas de Cada Torneo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="world-cup-balls">
+<div class="main-wrapper">
+    <!-- HEADER -->
+    <header class="header">
+        <h1>LOS PROTAGONISTAS DE CADA TORNEO</h1>
+        <p>El balón mundialista es más que un objeto de juego: es testigo de hazañas, símbolo de épocas y reflejo de identidades. Cada diseño ha marcado partidos y narrado historias, mostrando cómo el futbol evoluciona junto con el mundo que lo rodea.</p>
+    </header>
+    <!-- CUERPO -->
+    <main class="body-zone">
+        <div class="wheel-container">
+            <div class="wheel" id="wheel"></div>
+            <!-- Círculo central con video -->
+            <div class="center-circle" id="centerCircle">
+                <video id="centralVideo" autoplay loop muted playsinline></video>
+                <div class="circle-overlay"></div>
+                <!-- Panel info DENTRO del círculo -->
+                <div class="center-panel" id="centerPanel">
+                    <div class="panel-year" id="panelYear"></div>
+                    <div class="panel-name" id="panelName"></div>
+                    <div class="panel-host" id="panelHost"></div>
+                    <p   class="panel-desc" id="panelDesc"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- FOOTER -->
+    <footer class="creditos">
+        Investigación: <strong>Claudia Islas</strong> · Coordinación: <strong>Mario Domínguez</strong> · Gráficos: <strong>Jesús Segura</strong>
+    </footer>
+</div>
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="cerrarModal()">&#10005;</button>
+        <div class="modal-imgs" id="modalImgs"></div>
+        <div class="modal-nav"  id="modalNav"></div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

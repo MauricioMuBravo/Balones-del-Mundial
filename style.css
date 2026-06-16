@@ -1,0 +1,409 @@
+/* ── RESET ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── BASE ── */
+.world-cup-balls {
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.75)),
+        url('https://cdnpublicidad.milenio.com/2026/PublicidadOperaciones/MundialitoMilenio/balonesmundial/fondobalones.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #fff;
+}
+
+.world-cup-balls .main-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+    padding-top: 60px;
+    overflow: hidden;
+}
+
+
+.world-cup-balls .header:not(#main-header) {
+    flex-shrink: 0;
+    text-align: center;
+    padding: 22px 60px 0;
+    z-index: 30;
+}
+.world-cup-balls .header h1 {
+    font-size: clamp(15px, 2vw, 26px);
+    font-weight: 900;
+    letter-spacing: .13em;
+    text-shadow: 0 2px 10px rgba(0,0,0,.9);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    text-align: center;
+}
+.world-cup-balls .header p {
+    font-size: clamp(10px, 1vw, 13px);
+    font-weight: 400;
+    opacity: .80;
+    line-height: 1.6;
+    text-shadow: 0 1px 6px rgba(0,0,0,.9);
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* ── BODY ZONE ── */
+.world-cup-balls .body-zone {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 10px 0 20px;
+    /* overflow visible para que los balones no se corten arriba/abajo */
+    overflow: visible;
+}
+
+/* ── FOOTER ── */
+.world-cup-balls .creditos {
+    flex-shrink: 0;
+    text-align: center;
+    padding: 10px 40px 18px;
+    font-size: clamp(9px, .9vw, 11px);
+    color: rgba(255,255,255,.45);
+    z-index: 30;
+}
+
+/* ══════════════════════════════════
+   WHEEL CONTAINER
+   ══════════════════════════════════ */
+.world-cup-balls .wheel-container {
+    position: relative;
+    flex-shrink: 0;
+    width:  min(calc(100vh - 80px), 960px);
+    height: min(calc(100vh - 80px), 960px);
+    border-radius: 50%;
+    border: 6px solid #ffc83c;
+    box-shadow:
+        0 0 8px  3px rgba(255,200,60,.9),
+        0 0 18px 6px rgba(255,180,20,.5);
+    overflow: visible;
+    z-index: 1;
+    transform: translateX(5%);
+    /* Solo corta la derecha, nada más */
+    clip-path: inset(-500px 15% -500px -500px);
+    perspective: 1200px;
+}
+
+/* ── WHEEL ── */
+.world-cup-balls .wheel {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-origin: center center;
+    overflow: visible;
+}
+
+/* ── BALL ITEM ── */
+.world-cup-balls .ball-item {
+    position: absolute;
+    width: 60px;
+    cursor: pointer;
+    text-align: center;
+    pointer-events: auto;
+    user-select: none;
+    z-index: 10;
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    opacity: 1;
+}
+
+.world-cup-balls .ball-item:hover img.bi-ball {
+    filter: drop-shadow(0 4px 15px rgba(0,0,0,0.8)) saturate(1.35) contrast(1.2) brightness(1.12);
+    transform: scale(1.1);
+}
+
+.world-cup-balls .ball-item img.bi-ball {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.7)) saturate(1.2) contrast(1.15) brightness(1.05);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ── BALÓN ACTIVO (EL QUE DESTACA) ── */
+.world-cup-balls .ball-item.active { 
+    z-index: 200;
+    transform-style: preserve-3d;
+}
+
+.world-cup-balls .ball-item.active img.bi-ball {
+    width: 160px !important;
+    height: 160px !important;
+    filter: drop-shadow(0 0 35px rgba(255,200,60,1)) drop-shadow(0 15px 40px rgba(0,0,0,0.8)) saturate(1.3) contrast(1.2) brightness(1.08);
+    /* Combinamos el zoom original con la rotación */
+    animation: spin-ball 8s linear infinite;
+    transform: scale(1.15) translateZ(50px);
+}
+
+/* Ajuste para que los no activos se vean con sus colores reales */
+.world-cup-balls .ball-item:not(.active) {
+    opacity: 0.85;
+}
+
+/* ── AÑOS FIJOS ── */
+.world-cup-balls .bi-year-fixed {
+    position: absolute;
+    text-align: center;
+    font-size: clamp(10px, 1.2vw, 14px);
+    font-weight: 800;
+    letter-spacing: .05em;
+    color: rgba(255,255,255,.88);
+    text-shadow: 0 1px 6px rgba(0,0,0,.9);
+    cursor: pointer;
+    z-index: 15;
+    pointer-events: all;
+    user-select: none;
+    white-space: nowrap;
+}
+.world-cup-balls .bi-year-fixed.active {
+    color: #ffc83c;
+    font-size: clamp(14px, 1.8vw, 20px);
+    font-weight: 900;
+    text-shadow: 0 0 12px rgba(255,200,60,.8), 0 1px 6px rgba(0,0,0,.9);
+}
+
+/* ══════════════════════════════════
+   CÍRCULO CENTRAL — sin aro dorado
+   ══════════════════════════════════ */
+.world-cup-balls .center-circle {
+    position: absolute;
+    top: 51%; left: 53%;
+   transform: translate(-51%, -51%);
+    width: 90%; height: 90%;
+    border-radius: 50%;
+    overflow: hidden;
+    /* sin border ni box-shadow dorado */
+    border: none;
+    box-shadow: none;
+    z-index: 2;
+    cursor: pointer;
+    background: #000;
+}
+.world-cup-balls .center-circle video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity .45s ease;
+}
+.world-cup-balls .center-circle video.loaded { opacity: 1; }
+
+.world-cup-balls .circle-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at center,
+        rgba(0,0,0,.68) 0%,
+        rgba(0,0,0,.50) 40%,
+        rgba(0,0,0,.15) 70%,
+        rgba(0,0,0,0)   100%
+    );
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ── PANEL INFO ── */
+.world-cup-balls .center-panel {
+   position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 150; /* Aumentado para estar por encima del balón activo (z-index 100) */
+    width: 82%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    pointer-events: none;
+}
+.world-cup-balls .panel-year {
+    font-size: clamp(28px, 4.5vw, 58px);
+    font-weight: 900;
+    color: #ffc83c;
+    letter-spacing: .04em;
+    line-height: 1;
+    text-shadow: 0 2px 18px rgba(0,0,0,1), 0 0 40px rgba(0,0,0,1);
+}
+.world-cup-balls .panel-name {
+    font-size: clamp(11px, 1.4vw, 16px);
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    text-shadow: 0 2px 12px rgba(0,0,0,1);
+}
+.world-cup-balls .panel-host {
+    font-size: clamp(9px, .9vw, 11px);
+    font-weight: 600;
+    color: rgba(255,255,255,.55);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 8px rgba(0,0,0,1);
+}
+.world-cup-balls .panel-desc {
+    font-size: clamp(9px, .95vw, 11px);
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(255,255,255,.88);
+    text-shadow: 0 1px 10px rgba(0,0,0,1);
+    margin-top: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ── MODAL ── */
+.world-cup-balls .modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.87); z-index: 100;
+    justify-content: center; align-items: center;
+}
+.world-cup-balls .modal.open { display: flex; }
+.world-cup-balls .modal-content {
+    position: relative; background: #111;
+    border-radius: 16px; padding: 28px;
+    max-width: 90vw; max-height: 90vh;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 14px;
+    border: 1px solid rgba(255,200,60,.2);
+}
+.world-cup-balls .modal-close {
+    position: absolute; top: 10px; right: 14px;
+    background: none; border: none; color: #fff;
+    font-size: 20px; cursor: pointer; opacity: .6;
+    transition: opacity .2s;
+}
+.world-cup-balls .modal-close:hover { opacity: 1; }
+.world-cup-balls .modal-imgs img {
+    max-height: 70vh; max-width: 80vw;
+    object-fit: contain; border-radius: 8px; display: none;
+}
+.world-cup-balls .modal-imgs img.visible { display: block; }
+.world-cup-balls .modal-nav { display: flex; gap: 10px; }
+.world-cup-balls .modal-nav button {
+    background: rgba(255,200,60,.15);
+    border: 1px solid rgba(255,200,60,.4);
+    color: #ffc83c; padding: 6px 18px;
+    border-radius: 20px; font-family: 'Montserrat', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .08em; cursor: pointer;
+    transition: background .2s;
+}
+.world-cup-balls .modal-nav button:hover { background: rgba(255,200,60,.3); }
+
+/* ══════════════════════════════════
+   MOBILE
+   ══════════════════════════════════ */
+@media (max-width: 768px) {
+    .world-cup-balls { background-attachment: scroll; }
+
+    .world-cup-balls .main-wrapper {
+        padding-top: 50px;
+        overflow: hidden;
+    }
+
+    /* Header — izquierda, compacto */
+    .world-cup-balls .header:not(#main-header) {
+        padding: 14px 16px 0;
+        text-align: left;
+    }
+    .world-cup-balls .header h1 {
+        font-size: clamp(18px, 5.5vw, 26px);
+        line-height: 1.15;
+        letter-spacing: .06em;
+    }
+    .world-cup-balls .header p {
+        font-size: clamp(10px, 2.8vw, 13px);
+        margin-top: 6px;
+        max-width: 100%;
+        line-height: 1.55;
+    }
+
+    /* Body zone */
+    .world-cup-balls .body-zone {
+        justify-content: center;
+        align-items: center;
+        padding: 12px 0 10px;
+        overflow: visible;
+    }
+
+    .world-cup-balls .wheel-container {
+        width:  min(calc(100vw - 20px), calc(100vh - 220px), 480px);
+        height: min(calc(100vw - 20px), calc(100vh - 220px), 480px);
+        max-width: 480px;
+        max-height: 480px;
+        margin: 0 auto;
+        transform: translateX(18%);
+        clip-path: inset(-500px 15% -500px -500px);
+    }
+
+    /* Balones estándar */
+    .world-cup-balls .ball-item { width: 58px; }
+    .world-cup-balls .ball-item img.bi-ball { width: 50px; height: 50px; }
+
+    /* BALÓN ACTIVO EN MÓVIL: Encima el círculo */
+    .world-cup-balls .ball-item.active img.bi-ball {
+        width: 120px !important; 
+        height: 120px !important;
+        filter: drop-shadow(0 0 25px rgba(255,200,60,1)) drop-shadow(0 12px 30px rgba(0,0,0,0.8)) saturate(1.3) contrast(1.2) brightness(1.08);
+    }
+
+    .world-cup-balls .bi-year-fixed { font-size: 9px; }
+    
+    .world-cup-balls .center-circle {
+        position: absolute;
+        top: 51%; left: 53%;
+        transform: translate(-51%, -51%);
+        width: 85%; height: 85%;
+        border-radius: 50%;
+        overflow: hidden;
+        border: none;
+        box-shadow: none;
+        z-index: 5;
+        cursor: pointer;
+        background: #000;
+    }
+    
+    .world-cup-balls .panel-year  { font-size: clamp(20px, 5vw, 28px); }
+    .world-cup-balls .panel-name  { font-size: clamp(9px, 2.5vw, 12px); }
+    .world-cup-balls .panel-host  { font-size: 8px; }
+    .world-cup-balls .panel-desc  { -webkit-line-clamp: 3; font-size: 8.5px; line-height: 1.4; }
+    .world-cup-balls .creditos    { font-size: 9px; padding: 8px 16px 12px; text-align: left; }
+}
+@media (max-width: 320px) {
+    .world-cup-balls .main-wrapper { padding-top: 40px; }
+    .world-cup-balls .header h1 { font-size: 16px; }
+    .world-cup-balls .header p  { font-size: 10px; }
+    .world-cup-balls .wheel-container {
+        width: calc(100vw - 10px);
+        height: calc(100vw - 10px);
+        max-width: 340px; max-height: 340px;
+        transform: none;
+        clip-path: inset(0 10% 0 0);
+    }
+    .world-cup-balls .bi-year-fixed { font-size: 8px; }
+    .world-cup-balls .panel-year  { font-size: 18px; }
+    .world-cup-balls .panel-name  { font-size: 9px; }
+    .world-cup-balls .panel-desc  { display: none; }
+}
+@keyframes spin-ball {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Aplicar la animación solo al balón activo */
+.world-cup-balls .ball-item.active img.bi-ball {
+    animation: spin-ball 8s linear infinite;
+}
